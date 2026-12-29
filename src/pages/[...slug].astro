@@ -1,0 +1,26 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { getAllDocRoutes } from '../lib/route-map';
+import { renderNestMarkdown } from '../lib/markdown';
+
+export function getStaticPaths() {
+  return getAllDocRoutes()
+    .filter((entry) => entry.routePath !== '/' && entry.routePath !== '/discover/companies')
+    .map((entry) => ({
+      params: { slug: entry.slug },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { html, headings, rawMarkdown } = renderNestMarkdown(entry.contentFile, entry.routePath);
+---
+
+<DocsLayout
+  title={entry.title}
+  currentPath={entry.routePath}
+  headings={headings}
+  rawMarkdown={rawMarkdown}
+>
+  <Fragment set:html={html} />
+</DocsLayout>

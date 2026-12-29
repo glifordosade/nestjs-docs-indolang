@@ -1,0 +1,117 @@
+<span class="new-badge">
+  <span class="ring" aria-hidden="true"></span>
+  <span class="shimmer" aria-hidden="true"></span>
+  NEW
+</span>
+
+<style lang="scss">
+  @use '../scss/variables';
+
+  $duration: 4.5s;
+  $cycles: 3;
+
+  .new-badge {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    vertical-align: middle;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: variables.$red-gradient;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    margin-right: 5px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      box-shadow: 0 0 9px 1px rgba(234, 40, 69, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      animation: glow $duration ease-out $cycles;
+    }
+  }
+
+  .ring,
+  .shimmer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ring {
+    padding: 1px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200%;
+      aspect-ratio: 1;
+      background: conic-gradient(
+        rgba(255, 255, 255, 0) 0deg,
+        rgba(255, 255, 255, 0.95) 45deg,
+        rgba(255, 255, 255, 0) 130deg,
+        rgba(255, 255, 255, 0) 360deg
+      );
+      transform: translate(-50%, -50%);
+      animation: spin $duration linear $cycles;
+    }
+  }
+
+  .shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    );
+    transform: translateX(-160%) skewX(-20deg);
+    animation: shimmer $duration ease-in-out $cycles;
+  }
+
+  @keyframes spin {
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes shimmer {
+    0%, 55% {
+      transform: translateX(-160%) skewX(-20deg);
+    }
+    75%, 100% {
+      transform: translateX(360%) skewX(-20deg);
+    }
+  }
+
+  @keyframes glow {
+    0%, 55%, 100% {
+      opacity: 0;
+    }
+    70% {
+      opacity: 1;
+    }
+  }
+</style>

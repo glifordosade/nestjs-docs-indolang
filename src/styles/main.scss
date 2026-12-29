@@ -1,0 +1,83 @@
+@use '../styles.scss';
+@use './_homepage.scss';
+
+// Code block wrapper (replaces <app-copy-button>)
+.code-block {
+  display: block;
+  position: relative;
+
+  &.with-heading .clipboard {
+    top: 65px;
+  }
+
+  .clipboard {
+    color: #dfdfdf;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    position: absolute;
+    top: 20px;
+    right: 10px;
+    z-index: 10;
+    opacity: 0.7;
+
+    &:hover:not(.copied) {
+      opacity: 1;
+    }
+
+    & > * {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+  }
+}
+
+// TS/JS switcher tabs (replaces <app-tabs>)
+.tabs-wrapper {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.tabs-wrapper .tab {
+  color: #dfdfdf;
+  cursor: pointer;
+  margin: 0;
+  float: right;
+  font-weight: 600;
+  height: 100%;
+  padding: 12px 20px;
+  box-sizing: border-box;
+
+  &:hover:not(.active) {
+    color: #efefef;
+  }
+
+  &.active {
+    display: none;
+  }
+}
+
+// Heading anchor link (replaces appAnchor directive)
+.content h4,
+.content h5 {
+  position: relative;
+
+  .anchor-link {
+    margin-left: 8px;
+    opacity: 0;
+    color: var(--primary);
+    -webkit-text-fill-color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 150ms ease;
+  }
+
+  &:hover .anchor-link,
+  .anchor-link:focus-visible {
+    opacity: 1;
+  }
+}

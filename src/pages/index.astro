@@ -1,0 +1,17 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import { resolveContentFile } from '../lib/route-map';
+import { renderNestMarkdown } from '../lib/markdown';
+
+const contentFile = resolveContentFile('/');
+const { html, headings, rawMarkdown } = renderNestMarkdown(contentFile, '/');
+---
+
+<DocsLayout
+  title="Introduction"
+  currentPath="/"
+  headings={headings}
+  rawMarkdown={rawMarkdown}
+>
+  <Fragment set:html={html} />
+</DocsLayout>

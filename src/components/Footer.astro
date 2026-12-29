@@ -1,0 +1,163 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<div class="site-footer">
+  <footer>
+    <div class="social-wrapper">
+      <a
+        title="Kamil Mysliwiec Facebook"
+        href="https://www.facebook.com/kammysliwiec/"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="fa-brands fa-facebook"></i>
+      </a>
+      <a
+        title="Kamil Mysliwiec Twitter"
+        href="https://twitter.com/kammysliwiec"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+      <a
+        title="Kamil Mysliwiec Github"
+        href="https://github.com/kamilmysliwiec"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a
+        href="https://kamilmysliwiec.com"
+        title="Kamil Mysliwiec Blog | Full-Stack Software Engineer"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="fa-solid fa-globe"></i>
+      </a>
+    </div>
+    <div class="credits">
+      <p>
+        Copyright © 2017-{currentYear} MIT by
+        <a
+          href="https://kamilmysliwiec.com"
+          target="_blank"
+          rel="noopener"
+          title="Kamil Mysliwiec Blog | Full-Stack Software Engineer"
+        >
+          Kamil Myśliwiec
+        </a>
+        <span class="separator"></span> design by
+        <a
+          href="https://dribbble.com/JakubStaron"
+          title="Jakub Staron Dribbble"
+          target="_blank"
+          rel="noopener"
+        >
+          Jakub Staron
+        </a>
+        <br />
+        Official NestJS Consulting
+        <a
+          href="https://trilon.io"
+          target="_blank"
+          rel="noopener"
+          title="Official NestJS Consulting | Angular Consulting"
+        >
+          Trilon.io
+        </a>
+        <span class="separator"></span> hosted by
+        <a href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a>
+      </p>
+    </div>
+  </footer>
+</div>
+
+<style lang="scss">
+  @use '../scss/variables';
+  @use '../scss/utils';
+
+  .site-footer {
+    @extend .transition;
+    @extend .box-sizing;
+    background: transparent;
+    border-top: 1px solid var(--border-color);
+    display: block;
+    padding: 40px 0;
+    margin: 0;
+    width: auto;
+    font-size: 14px;
+    position: relative;
+    z-index: 12;
+
+    @include utils.media(medium) {
+      padding: 30px 15px;
+      position: static;
+      height: auto;
+      text-align: center;
+    }
+  }
+
+  footer {
+    display: block;
+    position: relative;
+    color: color-mix(in srgb, var(--color) 75%, transparent);
+    text-align: center;
+    font-size: 13px;
+
+    a {
+      color: var(--primary-5dp);
+      -webkit-text-fill-color: var(--primary-5dp);
+      font-weight: 600;
+      transition: color 150ms ease, -webkit-text-fill-color 150ms ease;
+
+      &:hover {
+        color: var(--color-1dp);
+        -webkit-text-fill-color: var(--color-1dp);
+      }
+    }
+
+    .separator {
+      display: inline-block;
+      width: 2px;
+      height: 12px;
+      margin: 0 3px 0 5px;
+      vertical-align: middle;
+      background: var(--border-color-strong);
+    }
+
+    p {
+      line-height: 25px;
+      margin-bottom: 0;
+    }
+  }
+
+  .social-wrapper {
+    text-align: center;
+    right: 40px;
+
+    a {
+      @extend .transition;
+      display: inline-block;
+      vertical-align: middle;
+      color: var(--color-1dp);
+      font-size: 20px;
+      margin-left: 15px;
+      cursor: pointer;
+
+      &:first-of-type {
+        margin-left: 0;
+      }
+
+      &:hover {
+        color: var(--primary);
+      }
+    }
+
+    @media print {
+      display: none;
+    }
+  }
+</style>

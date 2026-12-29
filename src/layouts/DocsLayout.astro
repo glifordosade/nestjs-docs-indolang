@@ -1,0 +1,333 @@
+---
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Toc from '../components/Toc.astro';
+import CopyMarkdown from '../components/CopyMarkdown.astro';
+import PageNav from '../components/PageNav.astro';
+import Footer from '../components/Footer.astro';
+import type { TocHeading } from '../lib/markdown';
+import { toRelativeAsset, toRelativeUrl } from '../lib/paths';
+import '../styles/main.scss';
+
+interface Props {
+  title: string;
+  currentPath: string;
+  headings: TocHeading[];
+  rawMarkdown?: string;
+}
+
+const { title, currentPath, headings, rawMarkdown } = Astro.props;
+const fullTitle =
+  currentPath === '/'
+    ? 'Documentation | NestJS - A progressive Node.js framework'
+    : `${title} | NestJS - A progressive Node.js framework`;
+---
+
+<!DOCTYPE html>
+<html mode="dark" lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+    <title>{fullTitle}</title>
+    <style is:inline>
+      html {
+        background-color: #080606;
+        color-scheme: dark;
+      }
+      html[mode='light'] {
+        background-color: #fdfdfd;
+        color-scheme: light;
+      }
+    </style>
+    <script is:inline>
+      try {
+        if (JSON.parse(localStorage.getItem('theme')) === 'light') {
+          document.documentElement.setAttribute('mode', 'light');
+        }
+      } catch (e) {}
+    </script>
+    <meta
+      name="description"
+      content="Nest is a TypeScript framework for building efficient, scalable Node.js server-side applications, from a small API in one file to enterprise-grade systems."
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href={toRelativeAsset('/apple-touch-icon-precomposed.png', currentPath)} />
+    <link rel="apple-touch-icon" sizes="180x180" href={toRelativeAsset('/apple-touch-icon.png', currentPath)} />
+    <link rel="icon" type="image/png" sizes="32x32" href={toRelativeAsset('/assets/favicons/favicon-32x32.png', currentPath)} />
+    <link rel="icon" type="image/png" sizes="16x16" href={toRelativeAsset('/assets/favicons/favicon-16x16.png', currentPath)} />
+    <link rel="icon" type="image/x-icon" href={toRelativeAsset('/favicon.ico', currentPath)} />
+    <link rel="manifest" href={toRelativeAsset('/assets/favicons/manifest.json', currentPath)} />
+    <meta name="theme-color" content="#0c0a0b" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Inconsolata&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script defer src="https://use.fontawesome.com/releases/v6.4.2/js/all.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <Header currentPath={currentPath} />
+
+    <div class="container-fluid">
+      <Sidebar currentPath={currentPath} />
+
+      <div id="main-container" class="container">
+        <div class="page-wrapper">
+          <Toc headings={headings} />
+          <main id="content" tabindex="-1">
+            {rawMarkdown !== undefined && <CopyMarkdown rawMarkdown={rawMarkdown} />}
+            <div class="content" id="doc-content">
+              <slot />
+            </div>
+            <PageNav currentPath={currentPath} />
+          </main>
+        </div>
+
+        <div class="sponsors-wrapper">
+          <div class="sponsors-container">
+            <h3>Support us</h3>
+            <p>
+              Nest is an MIT-licensed open source project. It can grow thanks to the
+              support of these awesome people. If you'd like to join them, please
+              read more <a href={toRelativeUrl('/support', currentPath)}>here</a>.
+            </p>
+            <div class="row clearfix">
+              <div class="inline-column">
+                <h4 class="title">Principal Sponsors</h4>
+                <a href="https://serpapi.com" target="_blank" rel="noopener" class="logo-sponsor-container">
+                  <img src={toRelativeAsset('/assets/sponsors/serpapi.png', currentPath)} alt="SerpApi Logo" class="logo-sponsor logo-sponsor--slim" />
+                </a>
+                <a href="https://trilon.io/" target="_blank" rel="noopener" class="logo-sponsor-container">
+                  <img src={toRelativeAsset('/assets/sponsors/trilon.svg', currentPath)} alt="Trilon Logo" class="logo-sponsor" />
+                </a>
+                <a href="https://mojam.co" target="_blank" rel="noopener" class="logo-sponsor-container">
+                  <img src={toRelativeAsset('/assets/sponsors/mojam-logo.png', currentPath)} alt="Mojam Logo" class="logo-sponsor logo-sponsor--slim" />
+                </a>
+              </div>
+              <div class="inline-column">
+                <h4 class="title">Sponsors / Partners</h4>
+                <a
+                  href="https://opencollective.com/nest"
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="nofollow noopener"
+                >
+                  <span>Become a sponsor</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <Footer />
+      </div>
+    </div>
+
+    <script>
+      // 1. Theme toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      themeToggle?.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isLight = html.getAttribute('mode') === 'light';
+        const next = isLight ? 'dark' : 'light';
+        html.setAttribute('data-suppress-transition', '');
+        if (next === 'light') {
+          html.setAttribute('mode', 'light');
+        } else {
+          html.removeAttribute('mode');
+        }
+        try {
+          localStorage.setItem('theme', JSON.stringify(next));
+        } catch {}
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            html.removeAttribute('data-suppress-transition');
+          });
+        });
+      });
+
+      // 2. Sidebar toggle
+      const sidebarToggle = document.getElementById('sidebar-toggle');
+      const appMenu = document.getElementById('app-menu');
+      const mainContainer = document.getElementById('main-container');
+
+      const setSidebarOpen = (open: boolean) => {
+        appMenu?.classList.toggle('opened', open);
+        sidebarToggle?.classList.toggle('opened', open);
+        mainContainer?.classList.toggle('wide', !open);
+      };
+
+      if (window.innerWidth <= 1200) {
+        setSidebarOpen(false);
+      }
+
+      sidebarToggle?.addEventListener('click', () => {
+        const isOpen = appMenu?.classList.contains('opened') ?? false;
+        setSidebarOpen(!isOpen);
+      });
+
+      // 3. Sidebar accordion categories
+      document.querySelectorAll('.nav-item .heading').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const navItem = btn.closest('.nav-item');
+          const subNav = navItem?.querySelector('.sub-nav');
+          if (!navItem || !subNav) return;
+          const willOpen = !navItem.classList.contains('opened');
+          navItem.classList.toggle('opened', willOpen);
+          subNav.classList.toggle('collapsed', !willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      });
+
+      // 4. Code block copy buttons
+      document.querySelectorAll('.code-block .clipboard').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const block = btn.closest('.code-block');
+          if (!block) return;
+          const visiblePre = Array.from(block.querySelectorAll('pre')).find(
+            (pre) => !pre.classList.contains('hide'),
+          );
+          const code = visiblePre?.querySelector('code')?.textContent ?? '';
+          try {
+            await navigator.clipboard.writeText(code.trimEnd());
+            const icon = btn.querySelector('.material-icons');
+            btn.classList.add('copied');
+            if (icon) icon.textContent = 'check';
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              if (icon) icon.textContent = 'content_copy';
+            }, 2000);
+          } catch {}
+        });
+      });
+
+      // 5. TS / JS tabs switcher
+      document.querySelectorAll('.code-block .tabs-wrapper .tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const lang = tab.getAttribute('data-lang');
+          const block = tab.closest('.code-block');
+          if (!block || !lang) return;
+
+          const isJs = lang === 'js';
+          block.querySelectorAll('.tabs-wrapper .tab').forEach((t) => {
+            t.classList.toggle('active', t.getAttribute('data-lang') === lang);
+          });
+
+          const tsPre = block.querySelector('pre.code-ts');
+          const jsPre = block.querySelector('pre.code-js');
+          tsPre?.classList.toggle('hide', isJs);
+          jsPre?.classList.toggle('hide', !isJs);
+
+          const filenameEl = block.querySelector('.filename-text');
+          if (filenameEl) {
+            const nextName = filenameEl.getAttribute(isJs ? 'data-js-name' : 'data-ts-name');
+            if (nextName) filenameEl.textContent = nextName;
+          }
+        });
+      });
+
+      // 6. Copy markdown button & dropdown
+      const copyMdBtn = document.getElementById('copy-markdown-btn');
+      const copyMdToggle = document.getElementById('copy-markdown-toggle');
+      const copyMdMenu = document.getElementById('copy-markdown-menu');
+      const rawMdEl = document.getElementById('raw-markdown-data');
+      const rawMd = rawMdEl ? JSON.parse(rawMdEl.textContent || '""') : '';
+
+      const copyPageMarkdown = async () => {
+        if (!rawMd) return;
+        try {
+          await navigator.clipboard.writeText(rawMd);
+          const icon = copyMdBtn?.querySelector('.copy-md-icon');
+          const label = copyMdBtn?.querySelector('.copy-md-label');
+          copyMdBtn?.classList.add('copied');
+          if (icon) icon.textContent = 'check';
+          if (label) label.textContent = 'Copied';
+          setTimeout(() => {
+            copyMdBtn?.classList.remove('copied');
+            if (icon) icon.textContent = 'content_copy';
+            if (label) label.textContent = 'Copy markdown';
+          }, 2000);
+        } catch {}
+      };
+
+      copyMdBtn?.addEventListener('click', copyPageMarkdown);
+
+      copyMdToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!copyMdMenu) return;
+        const isHidden = copyMdMenu.hasAttribute('hidden');
+        if (isHidden) {
+          copyMdMenu.removeAttribute('hidden');
+          copyMdToggle.setAttribute('aria-expanded', 'true');
+        } else {
+          copyMdMenu.setAttribute('hidden', '');
+          copyMdToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('click', () => {
+        if (copyMdMenu && !copyMdMenu.hasAttribute('hidden')) {
+          copyMdMenu.setAttribute('hidden', '');
+          copyMdToggle?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      copyMdMenu?.querySelectorAll('.menu-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const action = item.getAttribute('data-action');
+          const pageUrl = window.location.href;
+          const prompt = encodeURIComponent(
+            `Read from ${pageUrl} so I can ask questions about it.`,
+          );
+          if (action === 'copy') {
+            copyPageMarkdown();
+          } else if (action === 'claude') {
+            window.open(`https://claude.ai/new?q=${prompt}`, '_blank', 'noopener');
+          } else if (action === 'chatgpt') {
+            window.open(`https://chatgpt.com/?q=${prompt}`, '_blank', 'noopener');
+          }
+          copyMdMenu.setAttribute('hidden', '');
+          copyMdToggle?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 7. TOC Scroll Spy
+      const tocItems = Array.from(document.querySelectorAll('#toc-wrapper li'));
+      const headingEls = tocItems
+        .map((li) => {
+          const id = li.getAttribute('data-toc-id');
+          return id ? document.getElementById(id) : null;
+        })
+        .filter((el): el is HTMLElement => el !== null);
+
+      if (tocItems.length > 0 && headingEls.length > 0) {
+        const updateToc = () => {
+          const scrollPos = window.scrollY + 120;
+          let activeIdx = 0;
+          for (let i = 0; i < headingEls.length; i++) {
+            if (headingEls[i].offsetTop <= scrollPos) {
+              activeIdx = i;
+            }
+          }
+          tocItems.forEach((li, idx) => {
+            li.classList.toggle('current', idx === activeIdx);
+          });
+        };
+        window.addEventListener('scroll', updateToc, { passive: true });
+        updateToc();
+      }
+    </script>
+  </body>
+</html>

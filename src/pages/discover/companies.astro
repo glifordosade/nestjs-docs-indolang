@@ -1,0 +1,47 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { resolveContentFile } from '../../lib/route-map';
+import { renderNestMarkdown } from '../../lib/markdown';
+import { toRelativeAsset } from '../../lib/paths';
+import whoUsesData from '../../../content/discover/who-uses.json';
+
+const contentFile = resolveContentFile('/discover/companies');
+const { html, headings, rawMarkdown } = renderNestMarkdown(contentFile, '/discover/companies');
+---
+
+<DocsLayout
+  title="Discover - Who is using Nest?"
+  currentPath="/discover/companies"
+  headings={headings}
+  rawMarkdown={rawMarkdown}
+>
+  <Fragment set:html={html} />
+
+  <div class="companies-wrapper">
+    {
+      whoUsesData.Header.map((company) => (
+        <a class="company-logo" href={company.url} target="_blank" rel="nofollow noopener">
+          <img
+            src={toRelativeAsset(company.logo, '/discover/companies')}
+            alt=""
+            style={company.width ? `width: ${company.width}` : undefined}
+          />
+        </a>
+      ))
+    }
+  </div>
+
+  <table class="companies-list">
+    {
+      whoUsesData.Body.map((url: string) => (
+        <tr>
+          <td>
+            <a href={url} target="_blank" rel="nofollow noopener">
+              {url}
+            </a>
+          </td>
+        </tr>
+      ))
+    }
+  </table>
+</DocsLayout>
